@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Товар № ${Id}</title>
+    <script src="/inventory.js" defer></script>
+</head>
+<body>
+<main>
+    <nav>
+        <a href="/inventory">Все товары</a>
+        <a href="/">Главная</a>
+    </nav>
+    <h1>Товар № <span id="item-id">${Id}</span></h1>
+
+    <dl>
+        <dt>Название</dt><dd id="product-name">${Product}</dd>
+        <dt>Количество</dt><dd id="quantity-value">${Quantity}</dd>
+        <dt>Статус</dt><dd id="status-value">${Status}</dd>
+    </dl>
+
+    <h2>Изменить товар</h2>
+    <form id="update-form" method="post" action="/inventory/update?id=${Id}">
+        <p>
+            <label for="product">Название</label>
+            <input id="product" name="product" type="text" value="${Product}" minlength="2" maxlength="80" required>
+        </p>
+        <p>
+            <label for="quantity">Количество</label>
+            <input id="quantity" name="quantity" type="number" value="${Quantity}" min="1" max="100" step="1" required>
+        </p>
+        <p>
+            <label for="status">Статус</label>
+            <select id="status" name="status" required>
+                $if(IsActive)
+                <option value="active" selected>active — активный</option>
+                <option value="written_off">written_off — списан</option>
+                $else
+                <option value="active">active — активный</option>
+                <option value="written_off" selected>written_off — списан</option>
+                $endif
+            </select>
+        </p>
+        <button type="submit">Сохранить</button>
+        <p id="update-error" role="alert" aria-live="polite"></p>
+    </form>
+</main>
+</body>
+</html>

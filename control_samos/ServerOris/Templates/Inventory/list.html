@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Складские запасы</title>
+</head>
+<body>
+<main>
+    <nav>
+        <a href="/inventory">Склад</a>
+        <a href="/">Главная</a>
+    </nav>
+    <h1>Учёт складских запасов</h1>
+
+    <form method="get" action="/inventory">
+        <label for="min-quantity">Минимальное количество</label>
+        <input id="min-quantity" name="minQuantity" type="number" min="0" step="1" value="${MinQuantity}" required>
+        <button type="submit">Показать</button>
+        <a href="/inventory">Сбросить фильтр</a>
+    </form>
+
+    <p>Общее количество единиц активных товаров в выборке: <strong id="active-total">${TotalActiveQuantity}</strong></p>
+
+    $if(HasItems)
+        <table>
+            <thead>
+            <tr><th>Id</th><th>Товар</th><th>Количество</th><th>Статус</th><th>Действия</th></tr>
+            </thead>
+            <tbody>
+            $foreach(var item in Items)
+            <tr data-id="${item.Id}" data-status="${item.Status}">
+                <td>${item.Id}</td>
+                <td>${item.Product}</td>
+                <td>${item.Quantity}</td>
+                <td>${item.Status}</td>
+                <td><a href="/inventory/details?id=${item.Id}">Подробнее</a></td>
+            </tr>
+            $endfor
+            </tbody>
+        </table>
+    $else
+    <p id="empty-list">Товары не найдены.</p>
+    $endif
+
+    <h2>Добавить товар</h2>
+    <form method="post" action="/inventory/create">
+        <p>
+            <label for="new-product">Название</label>
+            <input id="new-product" name="product" type="text" minlength="2" maxlength="80" required>
+        </p>
+        <p>
+            <label for="new-quantity">Количество</label>
+            <input id="new-quantity" name="quantity" type="number" min="1" max="100" step="1" required>
+        </p>
+
+        <p>Новый товар получает статус active.</p>
+        <button type="submit">Добавить</button>
+    </form>
+</main>
+</body>
+</html>
