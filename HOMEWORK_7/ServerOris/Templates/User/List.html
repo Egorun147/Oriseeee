@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Пользователи</title>
+</head>
+<body>
+    <h1>Список пользователей</h1>
+    <p><a href="/product/list">Товары</a> | <a href="/">Главная</a></p>
+
+    <ul>
+    $foreach(var user in Users)
+        <li>
+            ${user.Name} — ${user.Email}, возраст: ${user.Age}
+            <form method="post" action="/user/update">
+                <input type="hidden" name="id" value="${user.Id}">
+                <input name="name" value="${user.Name}" required>
+                <input name="email" value="${user.Email}" required>
+                <input name="age" type="number" value="${user.Age}" required>
+                <button type="submit">Сохранить</button>
+            </form>
+            <form method="post" action="/user/delete">
+                <input type="hidden" name="id" value="${user.Id}">
+                <button type="submit">Удалить</button>
+            </form>
+        </li>
+    $endfor
+    </ul>
+
+    <h2>Добавить пользователя</h2>
+    <form method="post" action="/user/create">
+        <input name="name" placeholder="Имя" required>
+        <input name="email" placeholder="Почта" required>
+        <input name="age" type="number" placeholder="Возраст" required>
+        <button type="submit">Добавить</button>
+    </form>
+</body>
+</html>
