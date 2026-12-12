@@ -1,0 +1,56 @@
+<div class="cards-page">
+    <header class="page-heading">
+        <h1>Карты «Цербера»</h1>
+    </header>
+    <nav class="cards-tabs" aria-label="Разделы каталога">
+        <a href="/cards/list" class="is-active" aria-current="page">Все карты</a>
+        <a href="/cards/actions">Действия героев</a>
+        <a href="/board#effect-reference">Памятка по значкам</a>
+    </nav>
+
+    <form class="cards-filter" id="cards-filter" method="get" action="/cards/list" role="search">
+        <label>
+            Поиск
+            <input type="search" name="q" id="cards-q" value="${Query}" maxlength="100" placeholder="Название или эффект" autocomplete="off">
+        </label>
+        <label>
+            Тип
+            <select name="kind" id="cards-kind">
+                $foreach(var k in Kinds)$if(k.Selected)<option value="${k.Value}" selected>${k.Label}</option>$else<option value="${k.Value}">${k.Label}</option>$endif$endfor
+            </select>
+        </label>
+        <button type="submit">Найти</button>
+        <span class="cards-filter__count" id="cards-count" role="status">Найдено: ${Count}</span>
+    </form>
+
+    <p class="cards-empty" id="cards-empty"$if(HasCards) hidden$endif>Ничего не найдено. Попробуйте другой запрос.</p>
+
+    <div class="catalog-grid" id="cards-grid">
+        $foreach(var card in Cards)
+        <article class="catalog-entry">
+            $if(card.HasImage)<img class="catalog-entry__image" src="${card.ImageUrl}" alt="" loading="lazy">$endif
+            <div class="catalog-entry__body">
+                <h2 class="catalog-entry__title"><a href="/cards/view?id=${card.Id}">${card.Name}</a></h2>
+                <p class="catalog-entry__meta">
+                    <span class="wiki-tag">${card.Kind}</span>
+                    <span>${card.Expansion}</span>
+                    <span>Копий: ${card.Copies}</span>
+                </p>
+                <div class="card-effects">
+                    $if(card.HasSimple)
+                    <dl class="card-effects__rows">
+                        <dt>Простой эффект</dt><dd>${card.SimpleText}</dd>
+                    </dl>
+                    <h3 class="card-effects__divider">Усиление</h3>
+                    $endif
+                    <dl class="card-effects__rows">
+                        <dt>Цена</dt><dd>${card.CostText}</dd>
+                        <dt>Эффект</dt><dd>${card.AdvancedText}</dd>
+                    </dl>
+                </div>
+            </div>
+        </article>
+        $endfor
+    </div>
+</div>
+<script src="/js/cards-search.js"></script>

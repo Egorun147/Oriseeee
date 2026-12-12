@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>${Title} — Цербер</title>
+    <script src="/js/theme.js"></script>
+    <link rel="stylesheet" href="/css/site.css">
+    <link rel="stylesheet" href="/css/cards.css">
+</head>
+<body data-section="${Section}">
+<a class="skip-link" href="#main-content">К содержанию</a>
+<header class="site-header">
+    <div class="site-header__inner">
+        <a class="site-logo" href="/">
+            Цербер <span>вики</span>
+        </a>
+        <form class="site-search" method="get" action="/cards/list" role="search" aria-label="Поиск по картам">
+            <span class="wiki-icon wiki-icon--search" aria-hidden="true"></span>
+            <input type="search" name="q" maxlength="100" placeholder="Поиск по картам" aria-label="Название или эффект карты">
+            <button type="submit">Найти</button>
+        </form>
+        <div class="site-user">
+            <button type="button" id="theme-toggle" class="theme-toggle"
+                    aria-label="Тёмная тема" aria-pressed="false" title="Тёмная тема" hidden></button>
+            $if(IsAuthenticated)
+            <span class="site-user__name">${UserLogin}</span>
+            <form method="post" action="/auth/logout" class="inline-form">
+                <button type="submit" class="link-button">Выйти</button>
+            </form>
+            $else
+            <a href="/auth/login">Войти</a>
+            <a class="site-user__register" href="/auth/register">Регистрация</a>
+            $endif
+        </div>
+    </div>
+</header>
+<div class="site-shell">
+    <aside class="site-sidebar">
+        <nav class="site-nav" aria-label="Разделы вики">
+            <a href="/" data-nav="home">Главная</a>
+            <a href="/rules/list" data-nav="rules">Правила</a>
+            <a href="/board" data-nav="board">Игровое поле</a>
+            <a href="/cards/list" data-nav="cards">Карты</a>
+            <a href="/cards/actions" class="site-nav__child">Действия героев</a>
+            <a href="/expansions/list" data-nav="expansions">Дополнения</a>
+            $if(IsAdmin)
+            <a href="/admin" data-nav="admin">Админка</a>
+            $endif
+        </nav>
+    </aside>
+    <div class="site-content">
+        <main class="site-main" id="main-content">${Body}</main>
+        <footer class="site-footer">
+            <p>Учебный проект по ОРИС · ${Year}</p>
+        </footer>
+    </div>
+</div>
+</body>
+</html>

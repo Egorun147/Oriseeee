@@ -1,0 +1,1451 @@
+[
+ {
+  "Name": "Эгоизм",
+  "Kind": "Поддержка",
+  "KindClass": "support",
+  "Copies": 4,
+  "Expansion": "Базовая игра",
+  "ImageUrl": "/images/cards/heroes/hero1.png",
+  "HasSimple": true,
+  "Simple": [
+   {
+    "Icon": "me",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--up",
+    "Value": "1",
+    "HasIcon": true,
+    "HasIcon2": false
+   }
+  ],
+  "Cost": [
+   {
+    "Icon": "",
+    "Icon2": "sup",
+    "Drop2": true,
+    "All": false,
+    "ValueClass": "num num--bad",
+    "Value": "−1",
+    "HasIcon": false,
+    "HasIcon2": true
+   }
+  ],
+  "Advanced": [
+   {
+    "Icon": "me",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--up",
+    "Value": "2",
+    "HasIcon": true,
+    "HasIcon2": false
+   }
+  ],
+  "SimpleText": "Вы идёте на 1 клетку вперёд",
+  "CostText": "Сбросьте 1 карту поддержки",
+  "AdvancedText": "Вы идёте на 2 клетки вперёд"
+ },
+ {
+  "Name": "Малодушие",
+  "Kind": "Поддержка",
+  "KindClass": "support",
+  "Copies": 4,
+  "Expansion": "Базовая игра",
+  "ImageUrl": "/images/cards/heroes/hero2.png",
+  "HasSimple": true,
+  "Simple": [
+   {
+    "Icon": "boat",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "num",
+    "Value": "?⇄",
+    "HasIcon": true,
+    "HasIcon2": false
+   }
+  ],
+  "Cost": [
+   {
+    "Icon": "",
+    "Icon2": "sup",
+    "Drop2": true,
+    "All": false,
+    "ValueClass": "num num--bad",
+    "Value": "−1",
+    "HasIcon": false,
+    "HasIcon2": true
+   }
+  ],
+  "Advanced": [
+   {
+    "Icon": "me",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--up",
+    "Value": "1 за обогнавшего, ≤3",
+    "HasIcon": true,
+    "HasIcon2": false
+   }
+  ],
+  "SimpleText": "Тайно посмотрите одну из лодок или не глядя поменяйте местами 2 лодки",
+  "CostText": "Сбросьте 1 карту поддержки",
+  "AdvancedText": "Вы идёте вперёд на 1 клетку за каждого обогнавшего вас героя (но не более 3)"
+ },
+ {
+  "Name": "Высокомерие",
+  "Kind": "Поддержка",
+  "KindClass": "support",
+  "Copies": 4,
+  "Expansion": "Базовая игра",
+  "ImageUrl": "/images/cards/heroes/hero3.png",
+  "HasSimple": true,
+  "Simple": [
+   {
+    "Icon": "hero",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--up",
+    "Value": "1",
+    "HasIcon": true,
+    "HasIcon2": false
+   },
+   {
+    "Icon": "hero",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--up",
+    "Value": "1",
+    "HasIcon": true,
+    "HasIcon2": false
+   }
+  ],
+  "Cost": [
+   {
+    "Icon": "",
+    "Icon2": "sup",
+    "Drop2": true,
+    "All": false,
+    "ValueClass": "num num--bad",
+    "Value": "−1",
+    "HasIcon": false,
+    "HasIcon2": true
+   }
+  ],
+  "Advanced": [
+   {
+    "Icon": "hero",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--up",
+    "Value": "3",
+    "HasIcon": true,
+    "HasIcon2": false
+   },
+   {
+    "Icon": "die",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--down",
+    "Value": "1",
+    "HasIcon": true,
+    "HasIcon2": false
+   }
+  ],
+  "SimpleText": "2 других героя перемещаются на 1 клетку вперёд",
+  "CostText": "Сбросьте 1 карту поддержки",
+  "AdvancedText": "Другой герой перемещается на 3 клетки вперёд, сдвиньте кубик скорости на 1 клетку назад"
+ },
+ {
+  "Name": "Фаворитизм",
+  "Kind": "Поддержка",
+  "KindClass": "support",
+  "Copies": 4,
+  "Expansion": "Базовая игра",
+  "ImageUrl": "/images/cards/heroes/hero4.png",
+  "HasSimple": true,
+  "Simple": [
+   {
+    "Icon": "me",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--up",
+    "Value": "1",
+    "HasIcon": true,
+    "HasIcon2": false
+   },
+   {
+    "Icon": "hero",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--up",
+    "Value": "1",
+    "HasIcon": true,
+    "HasIcon2": false
+   }
+  ],
+  "Cost": [
+   {
+    "Icon": "",
+    "Icon2": "any",
+    "Drop2": true,
+    "All": false,
+    "ValueClass": "num num--bad",
+    "Value": "−3",
+    "HasIcon": false,
+    "HasIcon2": true
+   }
+  ],
+  "Advanced": [
+   {
+    "Icon": "me",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--up",
+    "Value": "3",
+    "HasIcon": true,
+    "HasIcon2": false
+   },
+   {
+    "Icon": "hero",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--up",
+    "Value": "2",
+    "HasIcon": true,
+    "HasIcon2": false
+   },
+   {
+    "Icon": "hero",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--up",
+    "Value": "1",
+    "HasIcon": true,
+    "HasIcon2": false
+   }
+  ],
+  "SimpleText": "Вы идёте на 1 клетку вперёд, другой герой – на 1 клетку вперёд",
+  "CostText": "Сбросьте 3 карты",
+  "AdvancedText": "Вы идёте на 3 клетки вперёд, 2 других героя – на 2 и на 1 клетки вперёд"
+ },
+ {
+  "Name": "Отчаяние",
+  "Kind": "Поддержка",
+  "KindClass": "support",
+  "Copies": 4,
+  "Expansion": "Базовая игра",
+  "ImageUrl": "/images/cards/heroes/hero5.png",
+  "HasSimple": true,
+  "Simple": [
+   {
+    "Icon": "me",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--down",
+    "Value": "2",
+    "HasIcon": true,
+    "HasIcon2": false
+   }
+  ],
+  "Cost": [
+   {
+    "Icon": "me",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--down",
+    "Value": "1",
+    "HasIcon": true,
+    "HasIcon2": false
+   }
+  ],
+  "Advanced": [
+   {
+    "Icon": "hero",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--up",
+    "Value": "3",
+    "HasIcon": true,
+    "HasIcon2": false
+   }
+  ],
+  "SimpleText": "Вы идёте на 2 клетки назад",
+  "CostText": "Вы идёте на 1 клетку назад",
+  "AdvancedText": "Другой герой – на 3 клетки вперёд"
+ },
+ {
+  "Name": "Жертва",
+  "Kind": "Поддержка",
+  "KindClass": "support",
+  "Copies": 4,
+  "Expansion": "Базовая игра",
+  "ImageUrl": "/images/cards/heroes/hero6.png",
+  "HasSimple": true,
+  "Simple": [
+   {
+    "Icon": "die",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--down",
+    "Value": "1",
+    "HasIcon": true,
+    "HasIcon2": false
+   },
+   {
+    "Icon": "hero",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--down",
+    "Value": "1",
+    "HasIcon": true,
+    "HasIcon2": false
+   }
+  ],
+  "Cost": [
+   {
+    "Icon": "",
+    "Icon2": "sup",
+    "Drop2": true,
+    "All": false,
+    "ValueClass": "num num--bad",
+    "Value": "−1",
+    "HasIcon": false,
+    "HasIcon2": true
+   }
+  ],
+  "Advanced": [
+   {
+    "Icon": "die",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--down",
+    "Value": "2",
+    "HasIcon": true,
+    "HasIcon2": false
+   },
+   {
+    "Icon": "hero",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--down",
+    "Value": "2",
+    "HasIcon": true,
+    "HasIcon2": false
+   }
+  ],
+  "SimpleText": "Сдвиньте кубик скорости на 1 клетку назад, другой герой идёт на 1 клетку назад",
+  "CostText": "Сбросьте 1 карту поддержки",
+  "AdvancedText": "Сдвиньте кубик скорости на 2 клетки назад, другой герой идёт на 2 клетки назад"
+ },
+ {
+  "Name": "Беспринципность",
+  "Kind": "Поддержка",
+  "KindClass": "support",
+  "Copies": 4,
+  "Expansion": "Базовая игра",
+  "ImageUrl": "/images/cards/heroes/hero7.png",
+  "HasSimple": true,
+  "Simple": [
+   {
+    "Icon": "me",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--up",
+    "Value": "1",
+    "HasIcon": true,
+    "HasIcon2": false
+   },
+   {
+    "Icon": "hero",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--down",
+    "Value": "1",
+    "HasIcon": true,
+    "HasIcon2": false
+   }
+  ],
+  "Cost": [
+   {
+    "Icon": "",
+    "Icon2": "any",
+    "Drop2": true,
+    "All": false,
+    "ValueClass": "num num--bad",
+    "Value": "−1",
+    "HasIcon": false,
+    "HasIcon2": true
+   }
+  ],
+  "Advanced": [
+   {
+    "Icon": "me",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--up",
+    "Value": "1",
+    "HasIcon": true,
+    "HasIcon2": false
+   },
+   {
+    "Icon": "hero",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--both",
+    "Value": "2",
+    "HasIcon": true,
+    "HasIcon2": false
+   }
+  ],
+  "SimpleText": "Вы идёте на 1 клетку вперёд, другой герой – на 1 клетку назад",
+  "CostText": "Сбросьте 1 карту",
+  "AdvancedText": "Вы идёте на 1 клетку вперёд, другой герой – на 2 клетки вперёд или назад (на ваш выбор)"
+ },
+ {
+  "Name": "Расправа",
+  "Kind": "Коварство",
+  "KindClass": "cunning",
+  "Copies": 3,
+  "Expansion": "Базовая игра",
+  "ImageUrl": "/images/cards/heroes/cerberus.png",
+  "HasSimple": true,
+  "Simple": [
+   {
+    "Icon": "die",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--up",
+    "Value": "1",
+    "HasIcon": true,
+    "HasIcon2": false
+   }
+  ],
+  "Cost": [
+   {
+    "Icon": "",
+    "Icon2": "cun",
+    "Drop2": true,
+    "All": false,
+    "ValueClass": "num num--bad",
+    "Value": "−2",
+    "HasIcon": false,
+    "HasIcon2": true
+   }
+  ],
+  "Advanced": [
+   {
+    "Icon": "die",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--up",
+    "Value": "2",
+    "HasIcon": true,
+    "HasIcon2": false
+   }
+  ],
+  "SimpleText": "Сдвиньте кубик скорости на 1 клетку вперёд",
+  "CostText": "Сбросьте 2 карты коварства",
+  "AdvancedText": "Увеличьте значение кубика скорости на 2"
+ },
+ {
+  "Name": "Вредительство",
+  "Kind": "Коварство",
+  "KindClass": "cunning",
+  "Copies": 3,
+  "Expansion": "Базовая игра",
+  "ImageUrl": "/images/cards/heroes/cerberus.png",
+  "HasSimple": true,
+  "Simple": [
+   {
+    "Icon": "hero",
+    "Icon2": "sup",
+    "Drop2": true,
+    "All": false,
+    "ValueClass": "num num--bad",
+    "Value": "−1",
+    "HasIcon": true,
+    "HasIcon2": true
+   },
+   {
+    "Icon": "hero",
+    "Icon2": "sup",
+    "Drop2": true,
+    "All": false,
+    "ValueClass": "num num--bad",
+    "Value": "−1",
+    "HasIcon": true,
+    "HasIcon2": true
+   }
+  ],
+  "Cost": [
+   {
+    "Icon": "",
+    "Icon2": "cun",
+    "Drop2": true,
+    "All": false,
+    "ValueClass": "num num--bad",
+    "Value": "−1",
+    "HasIcon": false,
+    "HasIcon2": true
+   }
+  ],
+  "Advanced": [
+   {
+    "Icon": "hero",
+    "Icon2": "sup",
+    "Drop2": true,
+    "All": true,
+    "ValueClass": "num num--bad",
+    "Value": "−1",
+    "HasIcon": true,
+    "HasIcon2": true
+   },
+   {
+    "Icon": "",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "tok--or",
+    "Value": "или",
+    "HasIcon": false,
+    "HasIcon2": false
+   },
+   {
+    "Icon": "hero",
+    "Icon2": "",
+    "Drop2": false,
+    "All": true,
+    "ValueClass": "arr arr--down",
+    "Value": "2",
+    "HasIcon": true,
+    "HasIcon2": false
+   }
+  ],
+  "SimpleText": "2 героя сбрасывают по 1 карте поддержки",
+  "CostText": "Сбросьте 1 карту коварства",
+  "AdvancedText": "Каждый герой сбрасывает по 1 карте поддержки или перемещается на 2 клетки назад"
+ },
+ {
+  "Name": "Вероломство",
+  "Kind": "Коварство",
+  "KindClass": "cunning",
+  "Copies": 3,
+  "Expansion": "Базовая игра",
+  "ImageUrl": "/images/cards/heroes/cerberus.png",
+  "HasSimple": true,
+  "Simple": [
+   {
+    "Icon": "hero",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--down",
+    "Value": "2",
+    "HasIcon": true,
+    "HasIcon2": false
+   }
+  ],
+  "Cost": [
+   {
+    "Icon": "",
+    "Icon2": "cun",
+    "Drop2": true,
+    "All": false,
+    "ValueClass": "num num--bad",
+    "Value": "−2",
+    "HasIcon": false,
+    "HasIcon2": true
+   }
+  ],
+  "Advanced": [
+   {
+    "Icon": "hero",
+    "Icon2": "",
+    "Drop2": false,
+    "All": true,
+    "ValueClass": "arr arr--down",
+    "Value": "2",
+    "HasIcon": true,
+    "HasIcon2": false
+   }
+  ],
+  "SimpleText": "Один герой перемещается на 2 клетки назад",
+  "CostText": "Сбросьте 2 карты коварства",
+  "AdvancedText": "Все герои перемещаются на 2 клетки назад"
+ },
+ {
+  "Name": "Уловка",
+  "Kind": "Коварство",
+  "KindClass": "cunning",
+  "Copies": 3,
+  "Expansion": "Базовая игра",
+  "ImageUrl": "/images/cards/heroes/cerberus.png",
+  "HasSimple": true,
+  "Simple": [
+   {
+    "Icon": "boat",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "num",
+    "Value": "?⇄",
+    "HasIcon": true,
+    "HasIcon2": false
+   }
+  ],
+  "Cost": [
+   {
+    "Icon": "hero",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--up",
+    "Value": "1",
+    "HasIcon": true,
+    "HasIcon2": false
+   }
+  ],
+  "Advanced": [
+   {
+    "Icon": "hero",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--down",
+    "Value": "3",
+    "HasIcon": true,
+    "HasIcon2": false
+   }
+  ],
+  "SimpleText": "Тайно посмотрите одну из лодок и верните её на место или не глядя поменяйте местами 2 лодки",
+  "CostText": "Один герой перемещается на 1 клетку вперёд",
+  "AdvancedText": "Другой герой перемещается на 3 клетки назад"
+ },
+ {
+  "Name": "Засада",
+  "Kind": "Коварство",
+  "KindClass": "cunning",
+  "Copies": 3,
+  "Expansion": "Базовая игра",
+  "ImageUrl": "/images/cards/heroes/cerberus.png",
+  "HasSimple": true,
+  "Simple": [
+   {
+    "Icon": "cerb",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--up",
+    "Value": "1",
+    "HasIcon": true,
+    "HasIcon2": false
+   }
+  ],
+  "Cost": [
+   {
+    "Icon": "",
+    "Icon2": "cun",
+    "Drop2": true,
+    "All": false,
+    "ValueClass": "num num--bad",
+    "Value": "−1",
+    "HasIcon": false,
+    "HasIcon2": true
+   }
+  ],
+  "Advanced": [
+   {
+    "Icon": "cerb",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--up",
+    "Value": "2",
+    "HasIcon": true,
+    "HasIcon2": false
+   }
+  ],
+  "SimpleText": "Переместите Цербера на 1 клетку вперёд",
+  "CostText": "Сбросьте 1 карту коварства",
+  "AdvancedText": "Переместите Цербера на 2 клетки вперёд"
+ },
+ {
+  "Name": "Предательство",
+  "Kind": "Коварство",
+  "KindClass": "cunning",
+  "Copies": 3,
+  "Expansion": "Базовая игра",
+  "ImageUrl": "/images/cards/heroes/cerberus.png",
+  "HasSimple": true,
+  "Simple": [
+   {
+    "Icon": "die",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--up",
+    "Value": "1",
+    "HasIcon": true,
+    "HasIcon2": false
+   }
+  ],
+  "Cost": [
+   {
+    "Icon": "",
+    "Icon2": "cun",
+    "Drop2": true,
+    "All": false,
+    "ValueClass": "num num--bad",
+    "Value": "−1",
+    "HasIcon": false,
+    "HasIcon2": true
+   }
+  ],
+  "Advanced": [
+   {
+    "Icon": "die",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--up",
+    "Value": "2",
+    "HasIcon": true,
+    "HasIcon2": false
+   }
+  ],
+  "SimpleText": "Увеличьте значение кубика скорости на 1",
+  "CostText": "Сбросьте 1 карту коварства",
+  "AdvancedText": "Сдвиньте кубик скорости на 2 клетки вперёд"
+ },
+ {
+  "Name": "Упорство",
+  "Kind": "Поддержка",
+  "KindClass": "support",
+  "Copies": 4,
+  "Expansion": "Сокровища преисподней",
+  "ImageUrl": "/images/cards/heroes/hero3.png",
+  "HasSimple": true,
+  "Simple": [
+   {
+    "Icon": "me",
+    "Icon2": "sup",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "num",
+    "Value": "+2",
+    "HasIcon": true,
+    "HasIcon2": true
+   }
+  ],
+  "Cost": [
+   {
+    "Icon": "",
+    "Icon2": "sup",
+    "Drop2": true,
+    "All": false,
+    "ValueClass": "num num--bad",
+    "Value": "−2",
+    "HasIcon": false,
+    "HasIcon2": true
+   }
+  ],
+  "Advanced": [
+   {
+    "Icon": "me",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--up",
+    "Value": "3",
+    "HasIcon": true,
+    "HasIcon2": false
+   }
+  ],
+  "SimpleText": "Возьмите 2 карты поддержки",
+  "CostText": "Сбросьте 2 карты поддержки",
+  "AdvancedText": "Вы идёте на 3 клетки вперёд"
+ },
+ {
+  "Name": "Сговор",
+  "Kind": "Поддержка",
+  "KindClass": "support",
+  "Copies": 4,
+  "Expansion": "Сокровища преисподней",
+  "ImageUrl": "/images/cards/heroes/hero4.png",
+  "HasSimple": true,
+  "Simple": [
+   {
+    "Icon": "hero",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--up",
+    "Value": "1",
+    "HasIcon": true,
+    "HasIcon2": false
+   },
+   {
+    "Icon": "hero",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--down",
+    "Value": "1",
+    "HasIcon": true,
+    "HasIcon2": false
+   }
+  ],
+  "Cost": [
+   {
+    "Icon": "",
+    "Icon2": "sup",
+    "Drop2": true,
+    "All": false,
+    "ValueClass": "num num--bad",
+    "Value": "−2",
+    "HasIcon": false,
+    "HasIcon2": true
+   }
+  ],
+  "Advanced": [
+   {
+    "Icon": "me",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--up",
+    "Value": "2",
+    "HasIcon": true,
+    "HasIcon2": false
+   },
+   {
+    "Icon": "hero",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--up",
+    "Value": "3",
+    "HasIcon": true,
+    "HasIcon2": false
+   },
+   {
+    "Icon": "hero",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--down",
+    "Value": "2",
+    "HasIcon": true,
+    "HasIcon2": false
+   }
+  ],
+  "SimpleText": "Первый другой герой идёт на 1 клетку вперёд, второй – на 1 клетку назад",
+  "CostText": "Сбросьте 2 карты поддержки",
+  "AdvancedText": "Вы идёте на 2 клетки вперёд, первый другой герой – на 3 вперёд, второй – на 2 назад"
+ },
+ {
+  "Name": "Дерзость",
+  "Kind": "Поддержка",
+  "KindClass": "support",
+  "Copies": 4,
+  "Expansion": "Сокровища преисподней",
+  "ImageUrl": "/images/cards/heroes/hero5.png",
+  "HasSimple": true,
+  "Simple": [
+   {
+    "Icon": "me",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--up",
+    "Value": "1",
+    "HasIcon": true,
+    "HasIcon2": false
+   },
+   {
+    "Icon": "die",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--up",
+    "Value": "1",
+    "HasIcon": true,
+    "HasIcon2": false
+   }
+  ],
+  "Cost": [
+   {
+    "Icon": "",
+    "Icon2": "sup",
+    "Drop2": true,
+    "All": false,
+    "ValueClass": "num num--bad",
+    "Value": "−1",
+    "HasIcon": false,
+    "HasIcon2": true
+   }
+  ],
+  "Advanced": [
+   {
+    "Icon": "me",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--up",
+    "Value": "3",
+    "HasIcon": true,
+    "HasIcon2": false
+   },
+   {
+    "Icon": "cerb",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--up",
+    "Value": "1",
+    "HasIcon": true,
+    "HasIcon2": false
+   }
+  ],
+  "SimpleText": "Вы идёте на 1 клетку вперёд, значение кубика скорости +1",
+  "CostText": "Сбросьте 1 карту поддержки",
+  "AdvancedText": "Вы идёте на 3 клетки вперёд, Цербер на 1 клетку вперёд"
+ },
+ {
+  "Name": "Крайний",
+  "Kind": "Поддержка",
+  "KindClass": "support",
+  "Copies": 4,
+  "Expansion": "Сокровища преисподней",
+  "ImageUrl": "/images/cards/heroes/hero6.png",
+  "HasSimple": true,
+  "Simple": [
+   {
+    "Icon": "hero",
+    "Icon2": "sup",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "num",
+    "Value": "+1",
+    "HasIcon": true,
+    "HasIcon2": true
+   },
+   {
+    "Icon": "hero",
+    "Icon2": "sup",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "num",
+    "Value": "+1",
+    "HasIcon": true,
+    "HasIcon2": true
+   },
+   {
+    "Icon": "hero",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--down",
+    "Value": "1",
+    "HasIcon": true,
+    "HasIcon2": false
+   }
+  ],
+  "Cost": [
+   {
+    "Icon": "",
+    "Icon2": "sup",
+    "Drop2": true,
+    "All": false,
+    "ValueClass": "num num--bad",
+    "Value": "−2",
+    "HasIcon": false,
+    "HasIcon2": true
+   }
+  ],
+  "Advanced": [
+   {
+    "Icon": "hero",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--down",
+    "Value": "2",
+    "HasIcon": true,
+    "HasIcon2": false
+   },
+   {
+    "Icon": "hero",
+    "Icon2": "",
+    "Drop2": false,
+    "All": true,
+    "ValueClass": "arr arr--up",
+    "Value": "2",
+    "HasIcon": true,
+    "HasIcon2": false
+   }
+  ],
+  "SimpleText": "Первый и второй другие герои берут по 1 карте поддержки, третий идёт на 1 клетку назад",
+  "CostText": "Сбросьте 2 карты поддержки",
+  "AdvancedText": "Один другой герой идёт на 2 клетки назад, все остальные другие герои – на 2 клетки вперёд"
+ },
+ {
+  "Name": "Злорадство",
+  "Kind": "Коварство",
+  "KindClass": "cunning",
+  "Copies": 3,
+  "Expansion": "Сокровища преисподней",
+  "ImageUrl": "/images/cards/heroes/cerberus.png",
+  "HasSimple": true,
+  "Simple": [
+   {
+    "Icon": "die",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--up",
+    "Value": "1",
+    "HasIcon": true,
+    "HasIcon2": false
+   }
+  ],
+  "Cost": [
+   {
+    "Icon": "die",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--down",
+    "Value": "1",
+    "HasIcon": true,
+    "HasIcon2": false
+   }
+  ],
+  "Advanced": [
+   {
+    "Icon": "die",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--up",
+    "Value": "2",
+    "HasIcon": true,
+    "HasIcon2": false
+   }
+  ],
+  "SimpleText": "Сдвиньте кубик скорости на 1 клетку вперёд",
+  "CostText": "Значение кубика скорости −1",
+  "AdvancedText": "Сдвиньте кубик скорости на 2 клетки вперёд"
+ },
+ {
+  "Name": "Козни",
+  "Kind": "Коварство",
+  "KindClass": "cunning",
+  "Copies": 3,
+  "Expansion": "Сокровища преисподней",
+  "ImageUrl": "/images/cards/heroes/cerberus.png",
+  "HasSimple": true,
+  "Simple": [
+   {
+    "Icon": "hero",
+    "Icon2": "",
+    "Drop2": false,
+    "All": true,
+    "ValueClass": "arr arr--down",
+    "Value": "1",
+    "HasIcon": true,
+    "HasIcon2": false
+   }
+  ],
+  "Cost": [
+   {
+    "Icon": "die",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--down",
+    "Value": "1",
+    "HasIcon": true,
+    "HasIcon2": false
+   }
+  ],
+  "Advanced": [
+   {
+    "Icon": "me",
+    "Icon2": "cun",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "num",
+    "Value": "+3",
+    "HasIcon": true,
+    "HasIcon2": true
+   }
+  ],
+  "SimpleText": "3 героя идут на 1 клетку назад",
+  "CostText": "Значение кубика скорости −1",
+  "AdvancedText": "Вы берёте 3 карты коварства"
+ },
+ {
+  "Name": "Ритуальная маска",
+  "Kind": "Сокровище",
+  "KindClass": "treasure",
+  "Copies": 1,
+  "Expansion": "Сокровища преисподней",
+  "ImageUrl": "/images/cards/heroes/cerberus.png",
+  "HasSimple": false,
+  "Simple": [],
+  "Cost": [
+   {
+    "Icon": "die",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--up",
+    "Value": "1",
+    "HasIcon": true,
+    "HasIcon2": false
+   }
+  ],
+  "Advanced": [
+   {
+    "Icon": "me",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--up",
+    "Value": "2",
+    "HasIcon": true,
+    "HasIcon2": false
+   },
+   {
+    "Icon": "hero",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--up",
+    "Value": "2",
+    "HasIcon": true,
+    "HasIcon2": false
+   },
+   {
+    "Icon": "hero",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--down",
+    "Value": "1",
+    "HasIcon": true,
+    "HasIcon2": false
+   }
+  ],
+  "SimpleText": "",
+  "CostText": "Кубик скорости на 1 клетку вперёд",
+  "AdvancedText": "Вы на 2 вперёд, первый другой герой на 2 вперёд, второй на 1 назад"
+ },
+ {
+  "Name": "Жертвенный кинжал",
+  "Kind": "Сокровище",
+  "KindClass": "treasure",
+  "Copies": 1,
+  "Expansion": "Сокровища преисподней",
+  "ImageUrl": "/images/cards/heroes/cerberus.png",
+  "HasSimple": false,
+  "Simple": [],
+  "Cost": [
+   {
+    "Icon": "hero",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--down",
+    "Value": "1",
+    "HasIcon": true,
+    "HasIcon2": false
+   }
+  ],
+  "Advanced": [
+   {
+    "Icon": "me",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--up",
+    "Value": "3",
+    "HasIcon": true,
+    "HasIcon2": false
+   }
+  ],
+  "SimpleText": "",
+  "CostText": "Один другой герой на 1 клетку назад",
+  "AdvancedText": "Вы на 3 клетки вперёд"
+ },
+ {
+  "Name": "Грааль",
+  "Kind": "Сокровище",
+  "KindClass": "treasure",
+  "Copies": 1,
+  "Expansion": "Сокровища преисподней",
+  "ImageUrl": "/images/cards/heroes/cerberus.png",
+  "HasSimple": false,
+  "Simple": [],
+  "Cost": [
+   {
+    "Icon": "die",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--up",
+    "Value": "1",
+    "HasIcon": true,
+    "HasIcon2": false
+   }
+  ],
+  "Advanced": [
+   {
+    "Icon": "hero",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--up",
+    "Value": "4",
+    "HasIcon": true,
+    "HasIcon2": false
+   },
+   {
+    "Icon": "hero",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--up",
+    "Value": "2",
+    "HasIcon": true,
+    "HasIcon2": false
+   },
+   {
+    "Icon": "hero",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--down",
+    "Value": "1",
+    "HasIcon": true,
+    "HasIcon2": false
+   }
+  ],
+  "SimpleText": "",
+  "CostText": "Кубик скорости на 1 клетку вперёд",
+  "AdvancedText": "Первый из 3 других героев на 4 вперёд, второй на 2 вперёд, третий на 1 назад"
+ },
+ {
+  "Name": "Шар предсказаний",
+  "Kind": "Сокровище",
+  "KindClass": "treasure",
+  "Copies": 1,
+  "Expansion": "Сокровища преисподней",
+  "ImageUrl": "/images/cards/heroes/cerberus.png",
+  "HasSimple": false,
+  "Simple": [],
+  "Cost": [],
+  "Advanced": [
+   {
+    "Icon": "me",
+    "Icon2": "sup",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "num",
+    "Value": "+1",
+    "HasIcon": true,
+    "HasIcon2": true
+   },
+   {
+    "Icon": "reload",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "num",
+    "Value": "",
+    "HasIcon": true,
+    "HasIcon2": false
+   },
+   {
+    "Icon": "boat",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "num",
+    "Value": "?⇄",
+    "HasIcon": true,
+    "HasIcon2": false
+   }
+  ],
+  "SimpleText": "",
+  "CostText": "Нет",
+  "AdvancedText": "Возьмите 1 карту поддержки, верните в руку карты действий из сброса, затем посмотрите одну лодку или поменяйте местами две лодки не глядя"
+ },
+ {
+  "Name": "Лира Орфея",
+  "Kind": "Сокровище",
+  "KindClass": "treasure",
+  "Copies": 1,
+  "Expansion": "Сокровища преисподней",
+  "ImageUrl": "/images/cards/heroes/cerberus.png",
+  "HasSimple": false,
+  "Simple": [],
+  "Cost": [],
+  "Advanced": [
+   {
+    "Icon": "me",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--up",
+    "Value": "1",
+    "HasIcon": true,
+    "HasIcon2": false
+   },
+   {
+    "Icon": "",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "tok--or",
+    "Value": "или",
+    "HasIcon": false,
+    "HasIcon2": false
+   },
+   {
+    "Icon": "me",
+    "Icon2": "sup",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "num",
+    "Value": "+1",
+    "HasIcon": true,
+    "HasIcon2": true
+   },
+   {
+    "Icon": "",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "tok--or",
+    "Value": "×2",
+    "HasIcon": false,
+    "HasIcon2": false
+   }
+  ],
+  "SimpleText": "",
+  "CostText": "Нет",
+  "AdvancedText": "Дважды выберите: идти на 1 клетку вперёд или взять 1 карту поддержки"
+ },
+ {
+  "Name": "Сандалии Гермеса",
+  "Kind": "Сокровище",
+  "KindClass": "treasure",
+  "Copies": 1,
+  "Expansion": "Сокровища преисподней",
+  "ImageUrl": "/images/cards/heroes/cerberus.png",
+  "HasSimple": false,
+  "Simple": [],
+  "Cost": [
+   {
+    "Icon": "cerb",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--up",
+    "Value": "1",
+    "HasIcon": true,
+    "HasIcon2": false
+   }
+  ],
+  "Advanced": [
+   {
+    "Icon": "me",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--up",
+    "Value": "4",
+    "HasIcon": true,
+    "HasIcon2": false
+   }
+  ],
+  "SimpleText": "",
+  "CostText": "Цербер на 1 клетку вперёд",
+  "AdvancedText": "Вы на 4 клетки вперёд"
+ },
+ {
+  "Name": "Волшебная лампа",
+  "Kind": "Сокровище",
+  "KindClass": "treasure",
+  "Copies": 1,
+  "Expansion": "Сокровища преисподней",
+  "ImageUrl": "/images/cards/heroes/cerberus.png",
+  "HasSimple": false,
+  "Simple": [],
+  "Cost": [
+   {
+    "Icon": "die",
+    "Icon2": "",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "arr arr--up",
+    "Value": "1",
+    "HasIcon": true,
+    "HasIcon2": false
+   }
+  ],
+  "Advanced": [
+   {
+    "Icon": "me",
+    "Icon2": "sup",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "num",
+    "Value": "+3",
+    "HasIcon": true,
+    "HasIcon2": true
+   },
+   {
+    "Icon": "hero",
+    "Icon2": "sup",
+    "Drop2": false,
+    "All": false,
+    "ValueClass": "num",
+    "Value": "+1",
+    "HasIcon": true,
+    "HasIcon2": true
+   }
+  ],
+  "SimpleText": "",
+  "CostText": "Значение кубика скорости +1",
+  "AdvancedText": "Возьмите 3 карты поддержки, выбранный другой герой берёт 1 карту поддержки"
+ }
+]

@@ -1,0 +1,20 @@
+<nav class="breadcrumbs" aria-label="Путь к странице">
+    <a href="/">Главная</a><span aria-hidden="true">/</span><a href="/expansions/list">Дополнения</a><span aria-hidden="true">/</span><span aria-current="page">${Name}</span>
+</nav>
+<header class="page-heading">
+    <h1>${Name}</h1>
+    <p>${Year} год</p>
+</header>
+<article class="wiki-article">
+    <p>${Description}</p>
+    <h2>Карты</h2>
+    $if(HasCards)
+    <ul class="plain-list">
+        $foreach(var c in Cards)
+        <li><a href="/cards/view?id=${c.Id}">${c.Name}</a> <span class="muted">(${c.Kind}, ×${c.Copies})</span></li>
+        $endfor
+    </ul>
+    $else
+    <p>В этом дополнении пока нет карт.</p>
+    $endif
+</article>

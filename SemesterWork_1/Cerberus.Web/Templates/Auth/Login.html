@@ -1,0 +1,21 @@
+<div class="form-page">
+    <h1>Вход</h1>
+    <form class="form" method="post" action="/auth/login" data-validate novalidate>
+        $if(HasError)<p class="form-alert">${Error}</p>$endif
+        <input type="hidden" name="returnUrl" value="${ReturnUrl}">
+
+        <label for="login">Логин</label>
+        <input id="login" name="login" value="${Login}" maxlength="20" autocomplete="username"
+               data-required data-pattern="${LoginPattern}" data-message="Логин: 3–20 латинских букв, цифр или _">
+        <span class="field-error" data-error-for="login"></span>
+
+        <label for="password">Пароль</label>
+        <input id="password" name="password" type="password" maxlength="64" autocomplete="current-password"
+               data-required data-message="Введите пароль">
+        <span class="field-error" data-error-for="password"></span>
+
+        <button type="submit">Войти</button>
+        <p class="muted">Нет аккаунта? <a href="/auth/register">Зарегистрируйтесь</a></p>
+    </form>
+</div>
+<script src="/js/validation.js"></script>

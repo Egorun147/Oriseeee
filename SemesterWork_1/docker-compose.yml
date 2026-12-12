@@ -1,0 +1,36 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: cerberus-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: cerberusdb
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./Cerberus.Web/Database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - cerberus-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d cerberusdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    container_name: cerberus-app
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ConnectionStrings__Default: "Host=postgres;Port=5432;Database=cerberusdb;Username=postgres;Password=postgres;Timeout=5;Command Timeout=15"
+      Server__Host: "+"
+      Server__Port: "8080"
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
+volumes:
+  cerberus-data:

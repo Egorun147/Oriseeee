@@ -1,0 +1,27 @@
+<p class="breadcrumbs"><a href="/">Главная</a> <span aria-hidden="true">/</span> Правила</p>
+<header class="page-heading">
+    <h1>Правила игры</h1>
+    <p><a href="/board">Игровое поле</a> · <a href="https://hobbygames.ru/download/rules/Cerber_Rules.pdf">Полные правила (PDF)</a></p>
+</header>
+$if(HasSections)
+<div class="wiki-layout rules-layout">
+    <nav class="wiki-infobox rules-contents" aria-labelledby="rules-contents-title">
+        <h2 class="wiki-infobox__title" id="rules-contents-title">Содержание</h2>
+        <div class="wiki-contents">
+            $foreach(var s in Sections)
+            <a href="#rule-${s.Id}">${s.Title}</a>
+            $endfor
+        </div>
+    </nav>
+    <article class="wiki-article rules-article" aria-label="Текст правил">
+        $foreach(var s in Sections)
+        <section class="rule-section" id="rule-${s.Id}" tabindex="-1" aria-labelledby="rule-title-${s.Id}">
+            <h2 id="rule-title-${s.Id}">${s.Title}</h2>
+            <div class="rule__content">${s.Content}</div>
+        </section>
+        $endfor
+    </article>
+</div>
+$else
+<p>Разделы правил пока не добавлены.</p>
+$endif

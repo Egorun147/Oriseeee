@@ -1,0 +1,22 @@
+<p class="breadcrumbs"><a href="/admin">Админка</a> / Правила</p>
+<h1>Разделы правил</h1>
+<p><a class="button" href="/admin/rule-edit">+ Новый раздел</a></p>
+<table class="table">
+    <thead><tr><th>Порядок</th><th>Заголовок</th><th></th></tr></thead>
+    <tbody>
+    $foreach(var s in Sections)
+    <tr>
+        <td>${s.SortOrder}</td>
+        <td><a href="/rules/list#rule-${s.Id}">${s.Title}</a></td>
+        <td class="table__actions">
+            <a href="/admin/rule-edit?id=${s.Id}">Изменить</a>
+            <form method="post" action="/admin/rule-delete" class="inline-form" data-confirm="Удалить раздел?">
+                <input type="hidden" name="id" value="${s.Id}">
+                <button type="submit" class="link-button danger">Удалить</button>
+            </form>
+        </td>
+    </tr>
+    $endfor
+    </tbody>
+</table>
+<script src="/js/confirm.js"></script>

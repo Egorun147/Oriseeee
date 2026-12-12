@@ -1,0 +1,8 @@
+{
+  "Server": {
+    "Port": "2323",
+    "Host": "localhost",
+    "Path": ""
+  },
+  "ConnectionString": "Host=localhost;Port=5433;Database=cerberusdb;Username=postgres;Password=postgres;Timeout=5;Command Timeout=15"
+}

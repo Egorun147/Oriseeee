@@ -1,0 +1,25 @@
+<p class="breadcrumbs"><a href="/admin">Админка</a> / Карты</p>
+<h1>Карты</h1>
+<p><a class="button" href="/admin/card-edit">+ Новая карта</a></p>
+<table class="table">
+    <thead><tr><th>#</th><th>Название</th><th>Тип</th><th>Дополнение</th><th>Копий</th><th></th></tr></thead>
+    <tbody>
+    $foreach(var c in Cards)
+    <tr>
+        <td>${c.Id}</td>
+        <td><a href="/cards/view?id=${c.Id}">${c.Name}</a></td>
+        <td>${c.Kind}</td>
+        <td>${c.Expansion}</td>
+        <td>${c.Copies}</td>
+        <td class="table__actions">
+            <a href="/admin/card-edit?id=${c.Id}">Изменить</a>
+            <form method="post" action="/admin/card-delete" class="inline-form" data-confirm="Удалить карту?">
+                <input type="hidden" name="id" value="${c.Id}">
+                <button type="submit" class="link-button danger">Удалить</button>
+            </form>
+        </td>
+    </tr>
+    $endfor
+    </tbody>
+</table>
+<script src="/js/confirm.js"></script>

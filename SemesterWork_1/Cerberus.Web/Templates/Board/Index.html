@@ -1,0 +1,158 @@
+<nav class="breadcrumbs" aria-label="Путь к странице">
+    <a href="/">Главная</a><span aria-hidden="true">/</span><span aria-current="page">Игровое поле</span>
+</nav>
+<header class="page-heading">
+    <h1>Игровое поле</h1>
+    <p>Поле собирают из старта, двух участков пути и пристани. У каждой части две стороны.</p>
+    <nav class="board-links" aria-label="Разделы страницы">
+        <a href="#route-example">Пример маршрута</a>
+        <a href="#board-symbols">Обозначения на поле</a>
+        <a href="#effect-reference">Памятка по значкам</a>
+        $foreach(var group in Groups)
+        <a href="#${group.Id}">${group.Title}</a>
+        $endfor
+    </nav>
+</header>
+
+<article class="wiki-article board-article" id="route-example" aria-labelledby="route-example-title">
+    <h2 id="route-example-title">Пример маршрута</h2>
+    <section class="board-part">
+        <div>
+            <h3>Стартовый участок</h3>
+            <p>Герои начинают с клетки «Врата ада», Цербер — с логова. Шкала ярости показывает, когда начнётся охота, а число на кубике — на сколько клеток Цербер может пойти.</p>
+        </div>
+        <figure class="board-figure">
+            <a href="/images/board/start.webp">
+                <img src="/images/board/start.webp" alt="Стартовый участок с логовом и шкалой ярости" width="960" height="1194">
+            </a>
+        </figure>
+    </section>
+    <section class="board-part board-part--route">
+        <div>
+            <h3>Промежуточные участки</h3>
+            <p>Из трёх промежуточных участков выбирают два. Если герой остановится на выступе, он может тайком посмотреть одну закрытую лодку или вслепую поменять две закрытые лодки местами.</p>
+        </div>
+        <div class="board-gallery">
+            <figure class="board-figure">
+                <a href="/images/board/route-1.webp">
+                    <img src="/images/board/route-1.webp" alt="Промежуточный участок с каменными платформами" width="960" height="600" loading="lazy">
+                </a>
+                <figcaption>Каменные платформы</figcaption>
+            </figure>
+            <figure class="board-figure">
+                <a href="/images/board/route-2.webp">
+                    <img src="/images/board/route-2.webp" alt="Промежуточный участок с канатной дорогой" width="960" height="600" loading="lazy">
+                </a>
+                <figcaption>Канатная дорога</figcaption>
+            </figure>
+        </div>
+    </section>
+    <section class="board-part">
+        <div>
+            <h3>Пристань</h3>
+            <p>В начале партии на пристани лежат три закрытых жетона лодок на одно, два и три места. Когда первый герой добирается до последнего участка, открывают ближайшую лодку. Сколько в ней мест, столько героев может уплыть.</p>
+        </div>
+        <figure class="board-figure">
+            <a href="/images/board/pier.webp">
+                <img src="/images/board/pier.webp" alt="Финальный участок с тремя местами для жетонов лодок" width="960" height="1194" loading="lazy">
+            </a>
+        </figure>
+    </section>
+</article>
+
+<article class="wiki-article board-article" id="board-symbols" aria-labelledby="board-symbols-title">
+    <h2 id="board-symbols-title">Обозначения на поле</h2>
+    <p>Эффект клетки срабатывает, только если герой на ней остановился. У охоты и особых мест свои правила.</p>
+    <dl class="board-legend">
+        <div class="board-legend__entry">
+            <dt><span class="board-symbol board-symbol--return" aria-hidden="true"></span>Силуэт Цербера на клетке</dt>
+            <dd>Поймав героя, Цербер идёт назад до ближайшей клетки с таким значком. Первая такая клетка на поле — его логово.</dd>
+        </div>
+        <div class="board-legend__entry">
+            <dt><span class="board-symbol board-symbol--start" aria-hidden="true"></span>Герой в арке</dt>
+            <dd>На Врата ада ставят фишки героев перед началом партии.</dd>
+        </div>
+        <div class="board-legend__entry">
+            <dt><span class="board-symbol board-symbol--support" aria-hidden="true"></span>Бегущий герой с жёлтой картой</dt>
+            <dd>Герой, остановившийся здесь, берёт одну карту поддержки.</dd>
+        </div>
+        <div class="board-legend__entry">
+            <dt><span class="board-symbol board-symbol--cableway" aria-hidden="true"></span>Белый герой на канатной дороге</dt>
+            <dd>Если обе отмеченные клетки заняты и один герой идёт в сторону другого, они меняются местами. Тот, кто двигался, продолжает путь.</dd>
+        </div>
+        <div class="board-legend__entry">
+            <dt><span class="board-symbol board-symbol--steps" aria-hidden="true"></span>Герой с цифрой 1 на ступеньке</dt>
+            <dd>На ступеньке помещается один герой. Если она занята, следующий герой останавливается перед ней.</dd>
+        </div>
+        <div class="board-legend__entry">
+            <dt><span class="board-symbol board-symbol--boats" aria-hidden="true"></span>Лодка с глазом и стрелками</dt>
+            <dd>Остановившись здесь, герой может тайком посмотреть одну закрытую лодку или вслепую поменять две закрытые лодки местами.</dd>
+        </div>
+        <div class="board-legend__entry">
+            <dt><span class="board-symbol board-symbol--dice" aria-hidden="true"></span>Кубик со стрелкой вправо</dt>
+            <dd>Сдвиньте кубик на одну клетку вперёд по шкале ярости. Число на кубике оставьте прежним.</dd>
+        </div>
+        <div class="board-legend__entry">
+            <dt><span class="board-symbol board-symbol--hunt" aria-hidden="true"></span>Цербер и кубик в конце шкалы</dt>
+            <dd>Если в конце хода кубик стоит здесь, Цербер начинает охоту. Число на кубике показывает, сколько клеток он может пройти.</dd>
+        </div>
+        <div class="board-legend__entry">
+            <dt><span class="board-symbol board-symbol--treachery" aria-hidden="true"></span>Цербер с тёмной картой у края старта</dt>
+            <dd>Пойманный на Вратах ада или раньше берёт две карты коварства, а пойманный дальше на стартовом участке — одну. Это касается героев, перешедших на сторону Цербера.</dd>
+        </div>
+        <div class="board-legend__entry">
+            <dt><span class="board-symbol board-symbol--difficulty" aria-hidden="true"></span>Золотые черепа на краю поля</dt>
+            <dd>При подготовке посчитайте черепа на открытых сторонах поля. Чем их больше, тем сложнее партия.</dd>
+        </div>
+    </dl>
+</article>
+
+<article class="wiki-article board-article" id="effect-reference" aria-labelledby="effect-reference-title">
+    <h2 id="effect-reference-title">Памятка по значкам</h2>
+    <div class="board-gallery board-reference">
+        <figure class="board-figure">
+            <a href="/images/cards/tts/reference-effects.jpg">
+                <img src="/images/cards/tts/reference-effects.jpg" width="750" height="1050" loading="lazy"
+                     alt="Описание эффектов. Серый герой — ваш герой, белый — другой герой, три белых — все герои. Серый пёс — вы на стороне Цербера, белый — другой игрок на его стороне, чёрный — сам Цербер. Жёлтые карты означают поддержку, тёмные — коварство. Перечёркнутую карту сбрасывают. Зелёные стрелки двигают вперёд на указанное число клеток, красные — назад. Кубик со стрелкой вверх означает начало охоты.">
+            </a>
+        </figure>
+        <figure class="board-figure">
+            <a href="/images/cards/tts/reference-general.jpg">
+                <img src="/images/cards/tts/reference-general.jpg" width="750" height="1050" loading="lazy"
+                     alt="Общие эффекты. Прямая стрелка сдвигает кубик по шкале, изогнутая меняет его значение на 1 или 2. Лодка с глазом и стрелками позволяет посмотреть одну лодку или поменять две местами. Синие карты со стрелкой возвращают на руку все карты действий, включая сыгранную.">
+            </a>
+        </figure>
+    </div>
+</article>
+
+$foreach(var group in Groups)
+<article class="wiki-article board-article" id="${group.Id}" aria-labelledby="${group.Id}-title">
+    <h2 id="${group.Id}-title">${group.Title}</h2>
+    $foreach(var part in group.Parts)
+    <section>
+        <h3>${part.Title}</h3>
+        <div class="board-gallery board-gallery--sides">
+            <figure class="board-figure">
+                <a href="/images/board/${part.Front}.webp">
+                    <img src="/images/board/${part.Front}.webp" alt="${part.Title}, сторона 1" width="960" height="${part.Height}" loading="lazy">
+                </a>
+                <figcaption>Сторона 1</figcaption>
+            </figure>
+            <figure class="board-figure">
+                <a href="/images/board/${part.Back}.webp">
+                    <img src="/images/board/${part.Back}.webp" alt="${part.Title}, сторона 2" width="960" height="${part.Height}" loading="lazy">
+                </a>
+                <figcaption>Сторона 2</figcaption>
+            </figure>
+        </div>
+    </section>
+    $endfor
+</article>
+$endfor
+
+<p class="muted board-sources">
+    <a href="/rules/list">Правила игры в вики</a> ·
+    <a href="https://hobbygames.ru/download/rules/Cerber_Rules.pdf#page=1">Правила базовой игры</a> ·
+    <a href="https://hobbygames.ru/download/rules/Cerber_Sokrovishcha_Preispodnej_Rules.pdf">Правила дополнения</a> ·
+    <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3542587985">Изображения из мода Tabletop Simulator</a>
+</p>

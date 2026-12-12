@@ -1,0 +1,14 @@
+<header class="page-heading">
+    <h1>Дополнения</h1>
+</header>
+<div class="catalog-grid">
+    $foreach(var e in Expansions)
+    <article class="catalog-entry">
+        <div class="catalog-entry__body">
+            <h2 class="catalog-entry__title"><a href="/expansions/view?id=${e.Id}">${e.Name}</a></h2>
+            <p class="catalog-entry__meta"><span>${e.Year} год</span><span>Карт: ${e.CardsCount}</span></p>
+            <p>${e.Description}</p>
+        </div>
+    </article>
+    $endfor
+</div>

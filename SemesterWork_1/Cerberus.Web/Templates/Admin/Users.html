@@ -1,0 +1,16 @@
+<p class="breadcrumbs"><a href="/admin">Админка</a> / Пользователи</p>
+<h1>Пользователи</h1>
+<table class="table">
+    <thead><tr><th>#</th><th>Логин</th><th>Email</th><th>Роль</th><th>Зарегистрирован</th></tr></thead>
+    <tbody>
+    $foreach(var u in Users)
+    <tr>
+        <td>${u.Id}</td>
+        <td>${u.Login}</td>
+        <td>${u.Email}</td>
+        <td>$if(u.IsAdmin)<b>${u.Role}</b>$else${u.Role}$endif</td>
+        <td>${u.Date}</td>
+    </tr>
+    $endfor
+    </tbody>
+</table>

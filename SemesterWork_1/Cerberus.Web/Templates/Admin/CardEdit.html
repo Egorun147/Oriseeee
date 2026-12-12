@@ -1,0 +1,56 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/quill/1.3.7/quill.snow.min.css">
+<p class="breadcrumbs"><a href="/admin">Админка</a> / <a href="/admin/cards">Карты</a> / $if(IsNew)Новая карта$else${Name}$endif</p>
+<h1>$if(IsNew)Новая карта$else Редактирование карты$endif</h1>
+<form class="form form--wide" method="post" action="/admin/card-save" data-validate novalidate>
+    $if(HasErrors)<p class="form-alert">Карта не сохранена — исправьте ошибки.</p>$endif
+    $if(IsNew)$else<input type="hidden" name="id" value="${Id}">$endif
+
+    <label for="name">Название</label>
+    <input id="name" name="name" value="${Name}" maxlength="100" data-required data-maxlength="100" data-message="Введите название (до 100 символов)">
+    <span class="field-error" data-error-for="name">${NameError}</span>
+
+    <label for="kind">Тип</label>
+    <select id="kind" name="kind" data-required data-message="Выберите тип">
+        $foreach(var k in Kinds)$if(k.Selected)<option value="${k.Value}" selected>${k.Label}</option>$else<option value="${k.Value}">${k.Label}</option>$endif$endfor
+    </select>
+    <span class="field-error" data-error-for="kind">${KindError}</span>
+
+    <label for="expansionId">Дополнение</label>
+    <select id="expansionId" name="expansionId" data-required data-message="Выберите дополнение">
+        $foreach(var e in Expansions)$if(e.Selected)<option value="${e.Value}" selected>${e.Label}</option>$else<option value="${e.Value}">${e.Label}</option>$endif$endfor
+    </select>
+    <span class="field-error" data-error-for="expansionId">${ExpansionIdError}</span>
+
+    <label for="copies">Копий в колоде (0–20)</label>
+    <input id="copies" name="copies" value="${Copies}" inputmode="numeric" data-required data-pattern="^([0-9]|1[0-9]|20)$" data-message="Целое число от 0 до 20">
+    <span class="field-error" data-error-for="copies">${CopiesError}</span>
+
+    <label for="simpleEffect">Простой эффект</label>
+    <textarea id="simpleEffect" name="simpleEffect" rows="2" maxlength="500" data-maxlength="500" data-message="Не длиннее 500 символов">${SimpleEffect}</textarea>
+    <span class="field-error" data-error-for="simpleEffect">${SimpleEffectError}</span>
+
+    <label for="cost">Цена усиления</label>
+    <textarea id="cost" name="cost" rows="2" maxlength="500" data-required data-maxlength="500" data-message="Укажите цену (до 500 символов)">${Cost}</textarea>
+    <span class="field-error" data-error-for="cost">${CostError}</span>
+
+    <label for="advancedEffect">Усиленный эффект</label>
+    <textarea id="advancedEffect" name="advancedEffect" rows="2" maxlength="500" data-required data-maxlength="500"
+              data-counter="advanced-effect-counter" aria-describedby="advanced-effect-counter"
+              data-message="Опишите эффект (до 500 символов)">${AdvancedEffect}</textarea>
+    <span class="char-counter" id="advanced-effect-counter"></span>
+    <span class="field-error" data-error-for="advancedEffect">${AdvancedEffectError}</span>
+
+    <label for="imageUrl">Картинка (путь на сайте, например /images/cards/heroes/hero1.png)</label>
+    <input id="imageUrl" name="imageUrl" value="${ImageUrl}" maxlength="300" data-pattern="^(/[A-Za-z0-9_\-./]*)?$" data-message="Путь должен начинаться с / и содержать латиницу, цифры, -, _, ., /">
+    <span class="field-error" data-error-for="imageUrl">${ImageUrlError}</span>
+
+    <label>Статья о карте (советы, стратегия)</label>
+    <div id="editor" class="editor">${DescriptionHtml}</div>
+    <textarea name="description" id="description" hidden data-editor="editor">${DescriptionEncoded}</textarea>
+
+    <button type="submit">Сохранить</button>
+</form>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/quill/1.3.7/quill.min.js"></script>
+<script src="/js/admin-editor.js"></script>
+<script src="/js/validation.js"></script>
+<script src="/js/counter.js"></script>

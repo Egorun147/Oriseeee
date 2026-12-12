@@ -1,0 +1,80 @@
+<div class="cards-page" id="action-cards">
+    <header class="page-heading">
+        <h1>Карты действий</h1>
+        <p>У каждого героя четыре карты. Нажмите на карту, чтобы посмотреть оба действия.</p>
+    </header>
+    <nav class="cards-tabs" aria-label="Разделы каталога">
+        <a href="/cards/list">Все карты</a>
+        <a href="/cards/actions" class="is-active" aria-current="page">Действия героев</a>
+        <a href="/board#effect-reference">Памятка по значкам</a>
+    </nav>
+    $if(HasHeroes)
+    $foreach(var hero in Heroes)
+    <h2 class="hero-name" style="--hero:${hero.Color}">${hero.Name}</h2>
+    <div class="cards-grid cards-grid--actions">
+        $if(hero.HasPhotos)
+        $foreach(var photo in hero.Photos)
+        <figure class="action-scan">
+            <a href="${photo.Image}"$if(photo.HasDetails) data-action-details="${photo.DetailsId}" aria-haspopup="dialog"$endif>
+                <img src="${photo.Image}" alt="${hero.Name}, карта действия ${photo.Number}" width="350" height="488" loading="lazy">
+            </a>
+        </figure>
+        $endfor
+        $else
+        $foreach(var card in hero.Cards)<figure class="wiki-card">${card}</figure>$endfor
+        $endif
+    </div>
+    $endfor
+    $if(HasActionPhotos)<p class="muted">
+        <a href="https://hobbygames.ru/download/rules/Cerber_Rules.pdf#page=7">Действия в правилах игры</a> ·
+        <a href="${ActionImageSource}">Изображения из мода Tabletop Simulator</a>
+    </p>$endif
+    $else
+    <p>Карты действий героев пока не загружены.</p>
+    $endif
+</div>
+
+$if(HasActionPhotos)
+<dialog class="action-dialog" id="action-dialog" aria-labelledby="action-dialog-title">
+    <div class="action-dialog__panel">
+        <header class="action-dialog__header">
+            <h2 id="action-dialog-title">Карта действия</h2>
+            <form method="dialog">
+                <button type="submit" class="action-dialog__close" aria-label="Закрыть" autofocus>×</button>
+            </form>
+        </header>
+        <div class="action-dialog__layout">
+            <figure class="action-dialog__preview">
+                <img width="350" height="488" alt="">
+                <button type="button" class="action-dialog__rotate" aria-pressed="false">Повернуть карту</button>
+            </figure>
+            <div>
+                <p class="action-dialog__hint">При розыгрыше карты выберите одно действие. Сначала заплатите за него.</p>
+                <div id="action-dialog-details"></div>
+                <a href="/board#effect-reference">Памятка по значкам</a>
+            </div>
+        </div>
+    </div>
+</dialog>
+
+$foreach(var details in ActionDetails)
+<template id="action-choice-${details.Id}">
+    <section class="action-choice">
+        <h3>Верх карты</h3>
+        <dl class="card-effects__rows">
+            <dt>Цена</dt><dd>${details.First.Cost}</dd>
+            <dt>Эффект</dt><dd>${details.First.Effect}</dd>
+        </dl>
+    </section>
+    <section class="action-choice">
+        <h3>Низ карты</h3>
+        <dl class="card-effects__rows">
+            <dt>Цена</dt><dd>${details.Second.Cost}</dd>
+            <dt>Эффект</dt><dd>${details.Second.Effect}</dd>
+        </dl>
+    </section>
+</template>
+$endfor
+
+<script src="/js/action-cards.js"></script>
+$endif

@@ -1,0 +1,304 @@
+/* Карточки «Цербера» в стиле настоящих карт. Чистый CSS, иконки — SVG внутри CSS. */
+:root {
+    --bg: #17131a;
+    --parchment: #efe2c4;
+    --parchment-dark: #e2cfa6;
+    --frame: #8e9196;
+    --frame-dark: #55585d;
+    --ink: #2a2124;
+    --up: #2e9d48;
+    --down: #c8322f;
+}
+
+* { box-sizing: border-box; }
+
+.cards-page {
+    margin: 0;
+    padding: 24px 16px 48px;
+    background: radial-gradient(circle at top, #2b1e28 0%, var(--bg) 60%);
+    color: #eee3d0;
+    font-family: Georgia, "Times New Roman", serif;
+    min-height: 100vh;
+}
+
+.cards-page h1 { text-align: center; font-size: 2rem; letter-spacing: 0.08em; margin: 0 0 8px; }
+.subtitle, .section-note { text-align: center; color: #b9a991; margin: 0 auto 20px; max-width: 760px; }
+.section-note { text-align: left; max-width: 1200px; }
+
+.cards-section-title {
+    max-width: 1200px;
+    margin: 36px auto 16px;
+    font-size: 1.3rem;
+    border-bottom: 1px solid #4a3a44;
+    padding-bottom: 6px;
+}
+
+.hero-name {
+    max-width: 1200px;
+    margin: 20px auto 10px;
+    font-size: 1rem;
+    color: var(--hero);
+}
+
+.cards-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 24px 20px;
+    align-items: start;
+}
+
+/* ---------- легенда ---------- */
+.legend {
+    max-width: 1200px;
+    margin: 0 auto 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    padding: 12px 14px;
+    background: var(--parchment);
+    color: var(--ink);
+    border-radius: 10px;
+    font-size: 0.85rem;
+}
+
+.legend__item { display: inline-flex; align-items: center; gap: 6px; }
+
+/* ---------- обёртка для вики: карта + текст под ней ---------- */
+.wiki-card { margin: 0; }
+.wiki-card figcaption { margin-top: 10px; font-size: 0.85rem; line-height: 1.4; color: #d8c8ae; }
+.wiki-card figcaption p { margin: 4px 0; }
+.wiki-card__meta { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9d8c76; }
+
+/* ---------- карта поддержки / коварства / сокровища ---------- */
+.gc {
+    --art: linear-gradient(160deg, #e7a46a 0%, #b9533c 45%, #6d2a2a 100%);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 260px;
+    aspect-ratio: 63 / 88;
+    margin: 0 auto;
+    padding: 9px;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #b9bcc1, var(--frame) 40%, var(--frame-dark));
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5), inset 0 0 0 2px rgba(255, 255, 255, 0.25);
+    color: var(--ink);
+    overflow: hidden;
+}
+
+.gc--cunning { --art: linear-gradient(160deg, #3b2b3a 0%, #24161f 50%, #5b1414 100%); }
+.gc--treasure { --art: linear-gradient(160deg, #f3d27a 0%, #c98d2c 50%, #6b3e12 100%); }
+
+.gc__art {
+    position: relative;
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px 10px 0 0;
+    background: var(--art);
+    overflow: hidden;
+}
+
+.gc__art::before {
+    /* «скалы» по краям, как на иллюстрациях игры */
+    content: "";
+    position: absolute;
+    inset: auto -10% -10% -10%;
+    height: 45%;
+    background: radial-gradient(ellipse at 20% 100%, rgba(60, 20, 20, 0.6), transparent 60%),
+                radial-gradient(ellipse at 85% 100%, rgba(60, 20, 20, 0.55), transparent 55%);
+}
+
+.gc__art img {
+    position: relative;
+    height: 82%;
+    max-width: 82%;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.45));
+}
+
+.gc__name {
+    position: relative;
+    z-index: 1;
+    margin: -16px auto 0;
+    padding: 4px 14px 5px;
+    max-width: 94%;
+    font-family: Impact, "Arial Black", sans-serif;
+    font-size: 1.05rem;
+    font-weight: normal;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-align: center;
+    color: #fff;
+    background: linear-gradient(#9ea1a6, #6c6f74);
+    clip-path: polygon(4% 0, 96% 0, 100% 50%, 96% 100%, 4% 100%, 0 50%);
+    text-shadow: 0 1px 0 #2b2b2b, 1px 0 0 #2b2b2b, -1px 0 0 #2b2b2b, 0 -1px 0 #2b2b2b, 0 2px 3px rgba(0, 0, 0, 0.5);
+}
+
+.gc__row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 54px;
+    margin-top: 6px;
+    padding: 6px 8px;
+    background: var(--parchment);
+    border-top: 3px solid var(--frame-dark);
+}
+
+.gc__row:last-of-type { border-radius: 0 0 10px 10px; }
+
+.gc__cost {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 40px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: var(--parchment-dark);
+    box-shadow: inset 0 0 0 3px #b1a58f, 0 1px 0 #fff;
+}
+
+.gc__cost--free { width: 40px; }
+.gc__cost .tok { padding: 0; background: none; box-shadow: none; }
+.gc__cost .tok .ico { width: 18px; height: 18px; }
+
+.gc__fx {
+    flex: 1 1 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 36px;
+    padding: 3px 6px;
+    background: #f8f1e1;
+    border-radius: 8px;
+    box-shadow: inset 0 0 0 1px #d9c9a6;
+}
+
+.gc__copies {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+    font-size: 0.75rem;
+    font-family: Arial, sans-serif;
+}
+
+/* ---------- иконки эффектов ---------- */
+.tok {
+    display: inline-flex;
+    align-items: center;
+    gap: 1px;
+    white-space: nowrap;
+    font-family: Arial, sans-serif;
+}
+
+.tok--or { font-size: 0.7rem; color: #6b5d58; padding: 0 2px; }
+.tok__all { font-size: 0.6rem; color: #6b5d58; margin-right: 1px; }
+
+.ico {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    background: center / contain no-repeat;
+}
+
+.ico--sm { width: 16px; height: 16px; }
+.ico--cerb { background-image: url("../images/cards/heroes/cerberus.png"); width: 26px; height: 26px; }
+.ico--drop { position: relative; }
+.ico--drop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: center / contain no-repeat;
+    background-image: var(--ico-x);
+}
+
+.arr {
+    display: inline-flex;
+    align-items: center;
+    font-weight: bold;
+    font-size: 0.8rem;
+    line-height: 1;
+}
+
+.arr::before { font-size: 0.9rem; margin-right: 1px; }
+.arr--up { color: var(--up); }
+.arr--up::before { content: "▲"; }
+.arr--down { color: var(--down); }
+.arr--down::before { content: "▼"; }
+.arr--both { color: #8a6d1f; }
+.arr--both::before { content: "▲▼"; font-size: 0.6rem; }
+
+.num { font-size: 0.75rem; font-weight: bold; color: #3b6e2a; margin-left: 1px; }
+.num--bad { color: var(--down); }
+
+.ico--me { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg stroke='%232b2b2b' fill='%232b2b2b'%3E%3Ccircle cx='15' cy='4.2' r='2.6'/%3E%3Cpath d='M14 8 L10.5 13.5 L14.5 16.5 L12 22.5 M10.5 13.5 L5.5 12.5 M13.5 9 L17.5 12.5 L21 11.5 M14.5 16.5 L19 17.5 L20 21.5' fill='none' stroke-width='4.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cg stroke='%23fff' fill='%23fff'%3E%3Ccircle cx='15' cy='4.2' r='1.9'/%3E%3Cpath d='M14 8 L10.5 13.5 L14.5 16.5 L12 22.5 M10.5 13.5 L5.5 12.5 M13.5 9 L17.5 12.5 L21 11.5 M14.5 16.5 L19 17.5 L20 21.5' fill='none' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3C/svg%3E"); }
+.ico--hero { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg stroke='%232b2b2b' fill='%232b2b2b'%3E%3Ccircle cx='15' cy='4.2' r='2.6'/%3E%3Cpath d='M14 8 L10.5 13.5 L14.5 16.5 L12 22.5 M10.5 13.5 L5.5 12.5 M13.5 9 L17.5 12.5 L21 11.5 M14.5 16.5 L19 17.5 L20 21.5' fill='none' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3C/svg%3E"); }
+.ico--die { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpolygon points='12,2 21,7 12,12 3,7' fill='%234a4a4a'/%3E%3Cpolygon points='3,7 12,12 12,22 3,17' fill='%23111'/%3E%3Cpolygon points='21,7 12,12 12,22 21,17' fill='%23262626'/%3E%3C/svg%3E"); }
+.ico--sup { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='5' y='2.5' width='14' height='19' rx='2.5' fill='%23e3b341' stroke='%235a4320' stroke-width='1.2' transform='rotate(-8 12 12)'/%3E%3C/svg%3E"); }
+.ico--cun { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='5' y='2.5' width='14' height='19' rx='2.5' fill='%233a1f24' stroke='%235a4320' stroke-width='1.2' transform='rotate(-8 12 12)'/%3E%3C/svg%3E"); }
+.ico--any { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='5' y='2.5' width='14' height='19' rx='2.5' fill='%23cfc6b6' stroke='%235a4320' stroke-width='1.2' transform='rotate(-8 12 12)'/%3E%3C/svg%3E"); }
+.ico--boat { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 13 H22 L18.5 19 H5.5 Z' fill='%237a4b2a'/%3E%3Crect x='11' y='4' width='1.8' height='9' fill='%234a3324'/%3E%3Cpath d='M13 5 L19 11 H13 Z' fill='%23e8dcc4' stroke='%234a3324' stroke-width='0.8'/%3E%3C/svg%3E"); }
+.ico--reload { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19 12 A7 7 0 1 1 15.5 5.9' fill='none' stroke='%232b2b2b' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpolygon points='13.5,2.5 19.5,5 14.5,9.5' fill='%232b2b2b'/%3E%3C/svg%3E"); }
+.ico--x { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 20 L20 4' stroke='%23d22' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.ico--drop { --ico-x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 20 L20 4' stroke='%23d22' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"); }
+
+/* ---------- карта действий героя ---------- */
+.ac {
+    --hero: #d64fa0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 260px;
+    aspect-ratio: 63 / 88;
+    margin: 0 auto;
+    padding: 12px;
+    border-radius: 16px;
+    background:
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.35), transparent 55%),
+        linear-gradient(160deg, color-mix(in srgb, var(--hero) 45%, #fff), color-mix(in srgb, var(--hero) 75%, #fff));
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5), inset 0 0 0 6px rgba(120, 120, 128, 0.55);
+    color: var(--ink);
+}
+
+.ac__top, .ac__bottom { display: flex; align-items: center; gap: 8px; }
+.ac__top .gc__fx, .ac__bottom .gc__fx { background: rgba(255, 255, 255, 0.75); box-shadow: none; }
+
+.ac__cost {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 46px;
+    height: 32px;
+    padding: 0 4px;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.ac__cost .ico { width: 18px; height: 18px; }
+.ac__cost--free { visibility: hidden; }
+
+.ac__portrait { display: flex; justify-content: center; }
+.ac__portrait img { width: 62%; filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.35)); }
+
+@media (max-width: 520px) {
+    .cards-page h1 { font-size: 1.5rem; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .legend { font-size: 0.8rem; }
+}

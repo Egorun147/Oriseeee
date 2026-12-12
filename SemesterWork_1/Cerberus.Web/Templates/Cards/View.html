@@ -1,0 +1,48 @@
+<nav class="breadcrumbs" aria-label="Путь к странице">
+    <a href="/">Главная</a><span aria-hidden="true">/</span><a href="/cards/list">Карты</a><span aria-hidden="true">/</span><span aria-current="page">${Card.Name}</span>
+</nav>
+<header class="page-heading">
+    <h1>${Card.Name}</h1>
+</header>
+<div class="wiki-layout">
+    <article class="wiki-article">
+        $if(HasDescription)
+        <section class="card-description">
+            <h2>О карте</h2>
+            ${Description}
+        </section>
+        $endif
+        <section>
+            <h2>Эффекты карты</h2>
+            <div class="card-effects">
+                $if(Card.HasSimple)
+                <dl class="card-effects__rows">
+                    <dt>Простой эффект</dt><dd>${Card.SimpleText}</dd>
+                </dl>
+                <h3 class="card-effects__divider">Усиление</h3>
+                $endif
+                <dl class="card-effects__rows">
+                    <dt>Цена</dt><dd>${Card.CostText}</dd>
+                    <dt>Эффект</dt><dd>${Card.AdvancedText}</dd>
+                </dl>
+            </div>
+            <p><a href="/board#effect-reference">Памятка по значкам</a></p>
+        </section>
+    </article>
+    <aside class="wiki-infobox" aria-labelledby="card-facts-title">
+        <h2 class="wiki-infobox__title" id="card-facts-title">Сведения о карте</h2>
+        $if(Card.HasImage)
+        <figure class="wiki-infobox__media">
+            <a href="${Card.ImageUrl}" aria-label="Открыть изображение карты ${Card.Name}">
+                <img class="wiki-infobox__image" src="${Card.ImageUrl}" alt="${Card.Name}">
+            </a>
+            $if(HasImageSource)<figcaption><a href="${ImageSource}">${ImageSourceLabel}</a></figcaption>$endif
+        </figure>
+        $endif
+        <dl class="card-facts">
+            <dt>Тип</dt><dd>${Card.Kind}</dd>
+            <dt>Дополнение</dt><dd><a href="/expansions/view?id=${Card.ExpansionId}">${Card.Expansion}</a></dd>
+            <dt>Копий</dt><dd>${Card.Copies}</dd>
+        </dl>
+    </aside>
+</div>
