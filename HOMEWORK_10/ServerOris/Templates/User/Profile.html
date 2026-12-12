@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>${Title}</title>
+</head>
+<body>
+    <h1>${Title}</h1>
+    <p>Вход выполнен. Эта страница доступна только с действующей сессией.</p>
+    <form method="post" action="/auth/logout">
+        <button type="submit">Выйти</button>
+    </form>
+</body>
+</html>

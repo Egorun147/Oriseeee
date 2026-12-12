@@ -1,0 +1,8 @@
+{
+  "Server": {
+    "Port": "2329",
+    "Host": "127.0.0.1",
+    "Path": ""
+  },
+  "ConnectionString": "Host=localhost;Port=5439;Database=oris_hw9;Username=postgres;Password=postgres"
+}

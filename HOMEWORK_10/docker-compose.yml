@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: oris_hw10
+    ports:
+      - "127.0.0.1:5440:5432"
+    volumes:
+      - ./ServerOris/Database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - oris-data:/var/lib/postgresql/data
+
+volumes:
+  oris-data:

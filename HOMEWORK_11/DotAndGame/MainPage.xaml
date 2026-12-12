@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="DotAndGame.MainPage"
+    Title="DotAndGame">
+  <Grid Padding="24">
+
+    <!-- До подключения доступна только форма ввода имени. -->
+    <VerticalStackLayout x:Name="LoginLayout"
+                         Spacing="14"
+                         WidthRequest="320"
+                         HorizontalOptions="Center"
+                         VerticalOptions="Center">
+      <Label Text="DotAndGame"
+             FontSize="30"
+             FontAttributes="Bold" />
+      <Entry x:Name="UserNameEntry"
+             Placeholder="Введите ваше имя" />
+      <Button x:Name="ConnectButton"
+              Text="Подключиться"
+              Clicked="ConnectButton_Clicked" />
+    </VerticalStackLayout>
+
+    <Grid x:Name="ChatLayout"
+          IsVisible="False"
+          RowDefinitions="Auto,*,Auto"
+          RowSpacing="14">
+      <VerticalStackLayout Spacing="4">
+        <Label x:Name="UserNameLabel"
+               FontSize="20"
+               FontAttributes="Bold" />
+        <Label x:Name="ConnectionStatusLabel" />
+      </VerticalStackLayout>
+
+      <CollectionView x:Name="MessagesCollectionView"
+                      Grid.Row="1"
+                      ItemsUpdatingScrollMode="KeepLastItemInView"
+                      SelectionMode="None">
+        <CollectionView.ItemTemplate>
+          <DataTemplate x:DataType="x:String">
+            <Label Text="{Binding .}"
+                   Padding="8"
+                   FontSize="16" />
+          </DataTemplate>
+        </CollectionView.ItemTemplate>
+      </CollectionView>
+
+      <Grid Grid.Row="2" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+        <Entry x:Name="MessageEntry" Placeholder="Введите сообщение" />
+        <Button x:Name="SendButton"
+                Grid.Column="1"
+                Text="Отправить"
+                Clicked="SendButton_Clicked" />
+      </Grid>
+    </Grid>
+  </Grid>
+</ContentPage>
