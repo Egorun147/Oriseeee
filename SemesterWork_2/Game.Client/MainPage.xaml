@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Game.Client.MainPage" BackgroundColor="#141213">
+    <ContentPage.Resources>
+        <Style TargetType="Label">
+            <Setter Property="TextColor" Value="#F8F0E2" />
+            <Setter Property="FontSize" Value="14" />
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#FFCB75" />
+            <Setter Property="TextColor" Value="#24160D" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="MinimumHeightRequest" Value="36" />
+            <Setter Property="Padding" Value="8,4" />
+            <Setter Property="LineBreakMode" Value="WordWrap" />
+            <Style.Triggers>
+                <Trigger TargetType="Button" Property="IsEnabled" Value="False">
+                    <Setter Property="Opacity" Value="0.48" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style TargetType="Picker">
+            <Setter Property="TextColor" Value="#FFDFAC" />
+            <Setter Property="BackgroundColor" Value="#312724" />
+            <Setter Property="FontSize" Value="13" />
+        </Style>
+        <Style TargetType="Entry">
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="BackgroundColor" Value="#241F1D" />
+            <Setter Property="PlaceholderColor" Value="#CBBCAA" />
+        </Style>
+        <Style x:Key="RuleHeading" TargetType="Label">
+            <Setter Property="TextColor" Value="#FFD280" />
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="Margin" Value="0,10,0,0" />
+        </Style>
+    </ContentPage.Resources>
+    <Grid>
+        <Grid x:Name="Screens">
+            <Grid x:Name="LoginPanel">
+                <Image Source="table.jpg" Aspect="AspectFill" />
+                <BoxView>
+                    <BoxView.Background>
+                        <LinearGradientBrush EndPoint="1,0">
+                            <GradientStop Color="#18111014" Offset="0" />
+                            <GradientStop Color="#31111014" Offset="0.30" />
+                            <GradientStop Color="#D509161C" Offset="0.65" />
+                            <GradientStop Color="#FF09161C" Offset="0.94" />
+                        </LinearGradientBrush>
+                    </BoxView.Background>
+                </BoxView>
+                <ScrollView WidthRequest="388" HorizontalOptions="End" Margin="0,0,22,0">
+                    <VerticalStackLayout Spacing="10" Padding="28,18" VerticalOptions="Center">
+                        <Image Source="cerberus.png" Aspect="AspectFit" HeightRequest="108"
+                               SemanticProperties.Description="Цербер" />
+                        <Label Text="ПОБЕГ ИЗ ПРЕИСПОДНЕЙ" CharacterSpacing="3" FontSize="12"
+                               HorizontalTextAlignment="Center" FontAttributes="Bold" TextColor="#FFD184" />
+                        <Label Text="Вас четверо. Лодка одна. Пока Цербер идёт по следу, решай, кому помочь."
+                               HorizontalTextAlignment="Center" TextColor="#F4F2E9" Margin="4,0,4,12" />
+                        <Label Text="Имя героя" FontAttributes="Bold" />
+                        <Entry x:Name="NameEntry" AutomationId="GameName" MaxLength="16" Placeholder="Например, Егор"
+                               BackgroundColor="#203037" PlaceholderColor="#B8C6C9" />
+                        <Button x:Name="ConnectButton" Text="Подключиться" AutomationId="GameJoin"
+                                HeightRequest="44" Clicked="Connect_Clicked" Margin="0,4,0,0" />
+                        <Button Text="Правила игры" AutomationId="LoginRules" Clicked="OpenRules_Clicked"
+                                HeightRequest="44" BackgroundColor="#182B32" TextColor="#FFCF80"
+                                BorderColor="#9B794F" BorderWidth="1" />
+                        <Label x:Name="LoginError" TextColor="#FFAA90" IsVisible="False" />
+                    </VerticalStackLayout>
+                </ScrollView>
+            </Grid>
+            <Grid x:Name="GamePanel" IsVisible="False" Padding="14,8,14,10" RowDefinitions="Auto,*" RowSpacing="8">
+                <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="10">
+                    <Label Text="ЦЕРБЕР" FontFamily="Georgia" FontSize="24" CharacterSpacing="2"
+                           FontAttributes="Bold" TextColor="#FFCF80" VerticalOptions="Center" />
+                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                        <Label x:Name="TurnLabel" FontSize="17" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                        <Label x:Name="Stats" FontSize="13" TextColor="#F4CA90" HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                    <Button x:Name="LayoutButton" Grid.Column="2" Text="Поле 2:1" AutomationId="GameLayout"
+                            BackgroundColor="#362C2A" TextColor="#FFCF80" Clicked="Layout_Clicked" />
+                    <Button Grid.Column="3" Text="Выйти" BackgroundColor="#362C2A" TextColor="#E7DAC8"
+                            Clicked="Leave_Clicked" AutomationId="GameLeave" />
+                </Grid>
+                <Grid x:Name="PlayArea" Grid.Row="1" RowDefinitions="Auto,*" RowSpacing="10"
+                      ColumnDefinitions="2*,*" ColumnSpacing="14" SizeChanged="PlayArea_SizeChanged">
+                    <Grid x:Name="MapFrame" Grid.ColumnSpan="2" HorizontalOptions="Center" HeightRequest="1">
+                        <Image Source="board.png" Aspect="AspectFit" InputTransparent="True" />
+                        <GraphicsView x:Name="Board" AutomationId="GameBoard" BackgroundColor="Transparent"
+                                      StartInteraction="Board_StartInteraction" />
+                    </Grid>
+                    <Grid Grid.Row="1" RowDefinitions="Auto,Auto,*,Auto" RowSpacing="5">
+                        <Label x:Name="Notice" TextColor="#F1DBBD" MaxLines="2" LineBreakMode="TailTruncation" />
+                        <Grid Grid.Row="1" ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                            <Label x:Name="CardTitle" FontSize="15" TextColor="#FFCF80" FontAttributes="Bold" />
+                            <Label x:Name="Phase" Grid.Column="1" FontSize="13" HorizontalTextAlignment="End"
+                                   VerticalOptions="Center" TextColor="#CFBDAE" />
+                        </Grid>
+                        <ScrollView x:Name="HandScroll" Grid.Row="2" Orientation="Horizontal"
+                                    HorizontalScrollBarVisibility="Default" SizeChanged="HandScroll_SizeChanged">
+                            <HorizontalStackLayout x:Name="Cards" Spacing="8" Padding="0,0,0,4" VerticalOptions="Center" />
+                        </ScrollView>
+                        <Grid Grid.Row="3" ColumnDefinitions="*,*,Auto" ColumnSpacing="6">
+                            <Button x:Name="Top" AutomationId="GameTop" Clicked="Move_Clicked" />
+                            <Button x:Name="Bottom" Grid.Column="1" AutomationId="GameBottom" BackgroundColor="#64402F"
+                                    TextColor="#FFF1DA" Clicked="Move_Clicked" />
+                            <Button x:Name="End" Grid.Column="2" AutomationId="GameEnd" Text="Завершить ход"
+                                    Clicked="Move_Clicked" BackgroundColor="#355C4C" TextColor="#F1FFF4" />
+                        </Grid>
+                    </Grid>
+                    <Border x:Name="Roster" Grid.Row="1" Grid.Column="1" Padding="12,8" Stroke="#493933"
+                            StrokeShape="RoundRectangle 12" BackgroundColor="#211C1B">
+                        <ScrollView>
+                            <VerticalStackLayout Spacing="6">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <Label x:Name="CountLabel" FontSize="16" TextColor="#FFCF80" FontAttributes="Bold"
+                                           VerticalOptions="Center" />
+                                    <Button Grid.Column="1" Text="Правила" AutomationId="TableRules" Clicked="OpenRules_Clicked"
+                                            BackgroundColor="#362C2A" TextColor="#FFCF80" FontSize="12" MinimumHeightRequest="28" />
+                                </Grid>
+                                <VerticalStackLayout x:Name="PlayerRows" Spacing="3" />
+                                <Picker x:Name="Boat" AutomationId="GameBoat" />
+                                <Label x:Name="Secret" FontSize="13" TextColor="#8FE3C3" />
+                                <Label FontSize="12" TextColor="#C4B19F" Text="Выбери эффект карты. Если нужна цель, появятся имена героев." />
+                            </VerticalStackLayout>
+                        </ScrollView>
+                    </Border>
+                </Grid>
+            </Grid>
+            <Grid x:Name="TargetPanel" IsVisible="False" BackgroundColor="#B0100C0B" Padding="14">
+                <Border Stroke="#92643D" StrokeShape="RoundRectangle 16" BackgroundColor="#211C1B"
+                        MaximumWidthRequest="420" VerticalOptions="Center" Padding="22,18">
+                    <ScrollView>
+                        <VerticalStackLayout Spacing="10">
+                            <Label x:Name="TargetTitle" TextColor="#FFCF80" FontAttributes="Bold" />
+                            <Label x:Name="FirstTarget" TextColor="#D8C6B2" />
+                            <Label x:Name="TargetPrompt" FontSize="21" FontAttributes="Bold" />
+                            <VerticalStackLayout x:Name="TargetRows" Spacing="8" />
+                            <Button x:Name="CancelTarget" Text="Отмена" AutomationId="CancelTarget" Clicked="CancelTarget_Clicked"
+                                    BackgroundColor="Transparent" TextColor="#F1DBBD" />
+                        </VerticalStackLayout>
+                    </ScrollView>
+                </Border>
+            </Grid>
+        </Grid>
+        <Grid x:Name="RulesPanel" IsVisible="False" BackgroundColor="#CA080D10" Padding="12">
+            <Grid MaximumWidthRequest="700" MaximumHeightRequest="720">
+                <Image Source="rule_frame.png" Aspect="Fill" InputTransparent="True" />
+                <Grid Padding="60,44,60,70" RowDefinitions="Auto,*" RowSpacing="8">
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                        <Image Source="guardian.png" WidthRequest="56" HeightRequest="58" />
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                            <Label Text="Правила игры" FontFamily="Georgia" FontSize="26"
+                                   FontAttributes="Bold" TextColor="#FFE2A4" />
+                            <Label Text="Прокрути вниз, чтобы прочитать все правила" FontSize="13"
+                                   TextColor="#B1D4CF" />
+                        </VerticalStackLayout>
+                        <Button Grid.Column="2" Text="Закрыть" AutomationId="CloseRules" VerticalOptions="Center"
+                                Padding="18,6" Clicked="CloseRules_Clicked" />
+                    </Grid>
+                    <ScrollView Grid.Row="1" x:Name="RulesScroll" AutomationId="RulesScroll"
+                                VerticalScrollBarVisibility="Always">
+                        <VerticalStackLayout Spacing="6" Padding="0,0,18,10">
+                            <Label Style="{StaticResource RuleHeading}" Text="Цель побега" />
+                            <Label Text="Четыре героя начинают на клетке 2. Доберись до лодки на клетке 20. В ней от одного до трёх мест. Как только в конце хода все места заняты, лодка отплывает до начала охоты. Побеждают все, кто на борту." />
+                            <Label Style="{StaticResource RuleHeading}" Text="Как сделать ход" />
+                            <Label Text="1. Выбери одну из четырёх карт действия и нажми кнопку верхнего или нижнего эффекта. Затемнённые карты уже сыграны. Четвёртая карта «Возврат» снова делает их доступными." />
+                            <Label Text="2. Если нужна цель, нажми на имя героя. Например, у нижнего «Побега» одному герою дай +3, другому +1. До завершения выбора можно нажать «Отмена»." />
+                            <Label Text="3. До или после действия можно сыграть один бонус. Если хочешь сохранить бонус, нажми «Завершить ход». Если больше нечего сыграть, ход перейдёт дальше сам." />
+                            <Label Text="Первый ход для примера: выбери «Побег» и верхний эффект. С клетки 2 ты попадёшь на клетку 4 и получишь бонусную карту." TextColor="#A6E5D5" />
+                            <Label Text="При сбросе выбери карту или попроси игрока своей команды помочь. Только он может подтвердить сброс своей карты. При усиленном «Вредительстве» каждый герой с картами решает, что сбросить или отступить на две клетки." />
+                            <Label Style="{StaticResource RuleHeading}" Text="Клетки и лодки" />
+                            <Label Text="4 — при остановке возьми карту поддержки.&#10;8 — посмотри одну лодку или поменяй две местами. Выбери действие в списке справа до хода.&#10;12 и 13 — на каждой ступени помещается один герой.&#10;16 — первый дошедший открывает вместимость лодки.&#10;18 — остановка добавляет единицу ярости.&#10;20 — посадка в лодку." />
+                            <Label Style="{StaticResource RuleHeading}" Text="Когда Цербер выходит на охоту" />
+                            <Label Text="При ярости 9 из 9 в конце хода Цербер идёт вперёд на столько клеток, сколько показывает скорость. Он ловит всех на первой занятой клетке. Если отступишь прямо на Цербера, он поймает тебя сразу." />
+                            <Label Text="После удачной охоты Цербер возвращается к предыдущему знаку пса, а скорость падает до 3. После промаха скорость растёт на 1, но не выше 8." />
+                            <Label Style="{StaticResource RuleHeading}" Text="Если тебя поймали" />
+                            <Label Text="Первые двое пойманных переходят на сторону Цербера. Их карты переворачиваются, а вместо карт поддержки теперь разыгрываются карты коварства. За поимку на клетках 0–2 выдают две карты, на 3–6 — одну, дальше — ни одной. Помоги псу догнать оставшихся героев. Начиная с третьей поимки герой выбывает. На клетке 19 пойманный выбывает сразу." />
+                            <Label Style="{StaticResource RuleHeading}" Text="Победа Цербера" />
+                            <Label Text="Цербер побеждает, если пойманы все герои или если непойманных героев меньше, чем мест в открытой лодке. С ним выигрывают его оставшиеся союзники. Пойманные в последний ход проигрывают." />
+                            <Label Style="{StaticResource RuleHeading}" Text="За игровым столом" />
+                            <Label Text="Ходы идут в порядке подключения. Клик по полю ставит цветную метку без расхода хода. Если кто-то выйдет, партия дождётся замены. Чтобы начать заново, выйдите все четверо." />
+                        </VerticalStackLayout>
+                    </ScrollView>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Grid>
+</ContentPage>
